@@ -3,7 +3,6 @@ import { createApiProxyRoute } from '../shared/types/api-proxy-hono';
 import { serveFaviconHono } from '../shared/types/favicon';
 import { applySecurityHeaders } from '../shared/types/security';
 import {
-  lookupWord,
   translateWord,
   translateWords,
   getSupportedLanguages,
@@ -16,13 +15,10 @@ import {
   exportDictionaryToJSON,
   exportLearnedWordsToJSON,
   getDictionaryStatsFromD1,
-  lookupWordFromD1,
-  translateWordFromD1,
 } from './lib/d1-dictionary';
-import { getFullEtymology, getDefinitions } from './lib/etymology';
+import { getFullEtymology } from './lib/etymology';
 import {
   storeLearnedWord,
-  getLearnedTranslation,
   getPendingWords,
   clearPendingQueue,
   getStats as getLearnedStats,
@@ -947,7 +943,7 @@ app.post('/translate', async (c) => {
             const allTranslations: Record<string, string> = { [to]: translatedParts[i] };
 
             // Store the learned word
-            const { shouldTriggerPR, pendingCount } = await storeLearnedWord(
+            const { shouldTriggerPR } = await storeLearnedWord(
               c.env.LEARNED_WORDS_KV,
               unknownWord,
               allTranslations,
@@ -1061,7 +1057,7 @@ app.post('/translate/batch', async (c) => {
         // Try dictionary lookup first for single words
         const words = trimmedText.split(/\s+/);
         let translated: string;
-        let translationSource: 'dictionary' | 'api' | 'stub' = 'stub';
+        let translationSource: 'dictionary' | 'api';
 
         if (words.length === 1) {
           // Single word - try dictionary
@@ -1717,10 +1713,9 @@ Adapt subject pronouns to the target language conventions.`;
 // Word analysis for educational content
 app.post('/analyze', async (c) => {
   try {
-    const { text, language = 'auto', features = ['pos', 'morphology'] } = await c.req.json<{
+    const { text, language = 'auto' } = await c.req.json<{
       text: string;
       language?: string;
-      features?: string[];
     }>();
 
     if (!text) {

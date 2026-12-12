@@ -16,8 +16,6 @@ import {
   exportDictionaryToJSON,
   exportLearnedWordsToJSON,
   getDictionaryStatsFromD1,
-  lookupWordFromD1,
-  translateWordFromD1,
 } from './lib/d1-dictionary';
 import { getFullEtymology } from './lib/etymology';
 import {

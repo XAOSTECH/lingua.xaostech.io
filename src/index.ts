@@ -1061,7 +1061,7 @@ app.post('/translate/batch', async (c) => {
         // Try dictionary lookup first for single words
         const words = trimmedText.split(/\s+/);
         let translated: string;
-        let translationSource: 'dictionary' | 'api' | 'stub' = 'stub';
+        let translationSource!: 'dictionary' | 'api' | 'stub';
 
         if (words.length === 1) {
           // Single word - try dictionary

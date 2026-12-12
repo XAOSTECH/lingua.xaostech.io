@@ -22,7 +22,6 @@ import {
 import { getFullEtymology, getDefinitions } from './lib/etymology';
 import {
   storeLearnedWord,
-  getLearnedTranslation,
   getPendingWords,
   clearPendingQueue,
   getStats as getLearnedStats,

@@ -19,7 +19,7 @@ import {
   lookupWordFromD1,
   translateWordFromD1,
 } from './lib/d1-dictionary';
-import { getFullEtymology, getDefinitions } from './lib/etymology';
+import { getFullEtymology } from './lib/etymology';
 import {
   storeLearnedWord,
   getPendingWords,

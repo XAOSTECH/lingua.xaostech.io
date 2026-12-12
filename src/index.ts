@@ -1717,10 +1717,9 @@ Adapt subject pronouns to the target language conventions.`;
 // Word analysis for educational content
 app.post('/analyze', async (c) => {
   try {
-    const { text, language = 'auto', features = ['pos', 'morphology'] } = await c.req.json<{
+    const { text, language = 'auto' } = await c.req.json<{
       text: string;
       language?: string;
-      features?: string[];
     }>();
 
     if (!text) {

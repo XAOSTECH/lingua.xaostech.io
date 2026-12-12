@@ -947,7 +947,7 @@ app.post('/translate', async (c) => {
             const allTranslations: Record<string, string> = { [to]: translatedParts[i] };
 
             // Store the learned word
-            const { shouldTriggerPR, pendingCount } = await storeLearnedWord(
+            const { shouldTriggerPR } = await storeLearnedWord(
               c.env.LEARNED_WORDS_KV,
               unknownWord,
               allTranslations,

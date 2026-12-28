@@ -55,8 +55,8 @@
 - [Contributing](#-contributing)
 - [Roadmap](#-roadmap)
 - [Support](#-support)
-- [License](#-license)
-- [Acknowledgments](#-acknowledgments)
+- [Licence](#-licence)
+- [Acknowledgements](#-acknowledgements)
 
 ---
 
@@ -66,14 +66,14 @@ LLM-powered translation & language service:
 - Real-time translation via LLM API
 - KV caching for performance
 - Multi-language support
-- Integrated with blog for content localization
+- Integrated with blog for content localisation
 
 ### Why lingua.xaostech.io?
 
 Dedicated **language operations** worker. Handles:
 - Translation requests
 - Language detection
-- Cache management for cost optimization
+- Cache management for cost optimisation
 
 ---
 
@@ -241,13 +241,13 @@ See the [open issues](https://github.com/XAOSTECH/lingua.xaostech.io/issues) for
 
 ---
 
-## 📄 License
+## 📄 Licence
 
 Distributed under the GPL-3.0 License. See [`LICENSE`](LICENSE) for more information.
 
 ---
 
-## 🙏 Acknowledgments
+## 🙏 Acknowledgements
 
 - {{ACKNOWLEDGMENT_1}}
 - {{ACKNOWLEDGMENT_2}}
